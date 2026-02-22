@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शब्दसाहित्य AI - English to Literary Marathi Book Translator</title>
+    <meta name="description"
+        content="Translate English books to beautiful, literary Marathi effortlessly with advanced AI.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <i class="ph-fill ph-books logo-icon"></i>
+            </div>
+            <h1 class="logo-title">शब्दसाहित्य <span class="highlight">AI</span></h1>
+            <p class="subtitle">Premium Marathi Book Translation</p>
+            <p class="description">तुमच्या इंग्लिश पुस्तकाचे अस्सल मराठी साहित्यात रूपांतर करा. (Transform your English
+                books into authentic Marathi literature.)</p>
+        </header>
+
+        <!-- API Key Section (Optional but recommended for quality) -->
+        <section id="apiSection" class="card api-card transition-fade">
+            <div class="api-header">
+                <i class="ph ph-key"></i>
+                <span>API Configuration (Optional)</span>
+            </div>
+            <div class="input-group">
+                <input type="password" id="geminiKey" placeholder="Enter Gemini API Key for Literary quality"
+                    class="modern-input">
+                <p class="hint">No key? Uses basic translation. Get one at <a href="https://aistudio.google.com/"
+                        target="_blank">Google AI Studio</a></p>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section id="uploadSection" class="card drop-zone transition-fade">
+            <input type="file" id="fileInput" accept="application/pdf" class="hidden-input">
+            <div class="drop-content" id="dropContent">
+                <div class="icon-pulse">
+                    <i class="ph ph-file-pdf signature-icon"></i>
+                </div>
+                <h2>Drag & Drop English PDF</h2>
+                <p>किंवा फाईल निवडा</p>
+                <button class="btn secondary-btn" id="browseBtn">Browse Files</button>
+            </div>
+            <div class="file-details hidden" id="fileDetails">
+                <div class="file-info">
+                    <i class="ph-fill ph-file-pdf file-icon-small"></i>
+                    <div>
+                        <span id="fileName" class="file-name">book.pdf</span>
+                        <span id="fileSize" class="file-size">2.4 MB</span>
+                    </div>
+                </div>
+                <button class="icon-btn remove-btn" id="removeBtn" aria-label="Remove" title="Remove File">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Options Section -->
+        <section id="optionsSection" class="options-group transition-fade hidden">
+            <div class="input-group">
+                <label for="bookCategory">निवडा प्रकार (Select Genre)</label>
+                <div class="select-wrapper">
+                    <select id="bookCategory" class="modern-select">
+                        <option value="fiction">Fiction / Novel (कादंबरी / कथा)</option>
+                        <option value="nonfiction">Non-Fiction (माहितीपर / वैचारिक)</option>
+                        <option value="spiritual">Spiritual / Self-Help (अध्यात्मिक / स्वयं-विकास)</option>
+                        <option value="academic">Academic / Technical (शैक्षणिक)</option>
+                    </select>
+                    <i class="ph ph-caret-down select-icon"></i>
+                </div>
+            </div>
+            <button class="btn primary-btn glow-effect" id="startTranslateBtn">
+                <i class="ph ph-sparkle"></i>
+                सुरु करा - Start Translation
+            </button>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progressSection" class="card progress-card transition-fade hidden">
+            <div class="progress-header">
+                <div class="loader-spinner"></div>
+                <h3 id="progressTitle">प्रक्रिया सुरु आहे... (Processing...)</h3>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <ul class="progress-steps">
+                <li class="step active" id="step1">
+                    <span class="step-icon"><i class="ph ph-circle-notch spin"></i></span>
+                    <span class="step-text">Extracting exact layout & text</span>
+                </li>
+                <li class="step pending" id="step2">
+                    <span class="step-icon"><i class="ph ph-circle"></i></span>
+                    <span class="step-text">AI Contextual Translation</span>
+                </li>
+                <li class="step pending" id="step3">
+                    <span class="step-icon"><i class="ph ph-circle"></i></span>
+                    <span class="step-text">Applying Literary Flow</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Result Section -->
+        <section id="resultSection" class="card result-card transition-fade hidden">
+            <div class="success-animation">
+                <i class="ph-fill ph-check-circle"></i>
+            </div>
+            <h2 class="marathi-heading">अनुवाद यशस्वी झाली!</h2>
+            <p>Your translated Marathi book is ready with high-quality typography.</p>
+
+            <div class="download-actions">
+                <button class="btn primary-btn pulse-button" id="downloadBtn">
+                    <i class="ph ph-download-simple"></i>
+                    Download Marathi PDF
+                </button>
+                <button class="btn secondary-btn" id="startOverBtn">
+                    थोडं अजून (Translate Another)
+                </button>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>© 2026 शब्दसाहित्य AI | Built for Marathi Literature</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
